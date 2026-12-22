@@ -87,8 +87,8 @@ def _explain_failure(output: str, settings: Settings) -> TranscriptError:
         return TranscriptError("There is no video in this post.")
     if any(sign in text for sign in _BLOCKED_SIGNS):
         return TranscriptError(
-            "The platform refused the download or could not be reached. The video may be private, or "
-            "the platform may be limiting this server. Setting COOKIES_FILE on the server can help.",
+            "The platform refused the download or could not be reached. The video may be "
+            "private, or the platform may be limiting this server. Setting COOKIES_FILE can help.",
             502,
         )
     return TranscriptError(
