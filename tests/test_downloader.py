@@ -58,6 +58,7 @@ def test_returns_the_downloaded_file(tmp_path, monkeypatch):
     [
         (0, "[download] x does not pass filter (duration<=?60), skipping ..", "", 422, "too long"),
         (1, "", "ERROR: [Instagram] a: There is no video in this post", 422, "no video"),
+        (1, "", "ERROR: [Instagram] a: Requested format is not available.", 422, "no sound"),
         (1, "", "ERROR: [TikTok] 1: Your IP address is blocked from accessing", 502, "refused"),
         (1, "", "ERROR: [Instagram] a: redirected to the login page.", 502, "COOKIES_FILE"),
         (1, "", "ERROR: [TikTok] 1: Unable to download webpage: timed out", 502, "reached"),

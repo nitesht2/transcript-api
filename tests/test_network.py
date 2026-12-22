@@ -15,9 +15,11 @@ from transcript_api.transcriber import Transcriber
 
 pytestmark = pytest.mark.network
 
+# Public videos and some words spoken in each. Replace one here if its owner deletes it.
 VIDEOS = [
-    "https://www.tiktok.com/@hankgreen1/video/7047596209028074758",
-    "https://www.instagram.com/tv/BkfuX9UB-eK/",
+    ("https://www.tiktok.com/@hankgreen1/video/7047596209028074758", "society"),
+    ("https://www.instagram.com/reel/DflCaEumecD/", "air force planes"),
+    ("https://www.instagram.com/reel/DP0sBdWCFLj/", "gnocchi"),
 ]
 
 
@@ -32,10 +34,10 @@ def test_real_model_understands_speech(tmp_path):
     assert "lazy dog" in text
 
 
-@pytest.mark.parametrize("url", VIDEOS)
-def test_real_video(url):
+@pytest.mark.parametrize(("url", "words"), VIDEOS)
+def test_real_video(url, words):
     client = TestClient(create_app(Settings(api_key="k")))
     response = client.post("/transcribe", json={"url": url}, headers={"X-API-Key": "k"})
     print(response.status_code, response.json())
     assert response.status_code == 200
-    assert response.json()["word_count"] > 5
+    assert words in response.json()["transcript"].lower()

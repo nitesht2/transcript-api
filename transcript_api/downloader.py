@@ -85,6 +85,8 @@ def _explain_failure(output: str, settings: Settings) -> TranscriptError:
         )
     if "no video in this post" in text:
         return TranscriptError("There is no video in this post.")
+    if "requested format is not available" in text:
+        return TranscriptError("The video has no sound.")
     if any(sign in text for sign in _BLOCKED_SIGNS):
         return TranscriptError(
             "The platform refused the download or could not be reached. The video may be "
